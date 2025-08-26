@@ -16,7 +16,8 @@ def check_auth_validity():
         url="https://readwise.io/api/v2/auth/",
         headers={"Authorization": f"Token {token}"}
     )
-    return response.status_code == 204
+
+    response.raise_for_status()
 
 
 def fetch_reader_document_list_api(updated_after=None, location=None):
@@ -76,8 +77,6 @@ def get_after():
 
 
 if __name__ == '__main__':
-    if not check_auth_validity():
-        print("Invalid token")
-        sys.exit(1)
+    check_auth_validity()
 
     get_all_time()
